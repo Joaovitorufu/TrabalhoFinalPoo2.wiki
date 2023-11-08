@@ -8,6 +8,8 @@ Para os carros que iram passar um periodo indeterminado no estacionamento, o pag
 * Carro que esta estacionado com menos de 1h (uma hora) ou até 1h (uma hora) pagarão uma taxa fixa estabelecida pelo estacionamento;
 * Carros que estão estacionados alem de 1h (uma hora), pagara um adicional para cada hora a mais que ficar estacionado.
 ## Padrões de Projeto
+### Singleton
+
 ## Princípios de Projeto
 ## Framework
 ## Conclusão
