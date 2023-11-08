@@ -123,7 +123,7 @@ Observação: Ele segue a propriedade de Extensibilidade.
 
 
 ## Conclusão
-Concluimos que
+Concluímos que através dos princípios de projeto e padrões de projeto na organização do código, torna-o mais legível e mais fácil de ser compartilhado com outras pessoas. Isso é fundamental para o desenvolvimento de software eficaz e colaborativo. Além disso, ao unir todas as aplicações e funcionalidades, é possível proporcionar soluções excelentes e maximizar o aproveitamento do código. Isso demonstra um compromisso com a eficiência e a qualidade no desenvolvimento de software, o que é essencial para o sucesso de projetos de programação. Portanto, a aplicação desses princípios e padrões é uma prática valiosa que pode levar a resultados mais eficazes e colaborativos no mundo do desenvolvimento de software.
 
 
 ## Autores
