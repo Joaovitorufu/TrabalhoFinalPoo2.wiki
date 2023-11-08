@@ -46,10 +46,10 @@ A classe Estacionamento implementa a interface Sujeito, que contém os respectiv
 
    
 ### Template
-- passos de calculos são semelhates para duas classes
--mas ainda existe detalhes diferentes
-- na classe pai definimos o template para calculo de salarios por exemplo 
-- e deixamos abertos para a subclasses os refinamentos dos outros passos 
+O padrão de projeto Template visa criar uma estrutura básica de um algoritmo de forma que suas subclasses possas implementar novas funcionalidades customizadas com suas necessidades . 
+No nosso projeto, criamos a classe PessoaTemplate que possui as subclasses PessoaFisica e PessoaJuridica que utilizam a estrutura básica comum mas implementam novas funcionalidades.
+
+`` 
 
 
 ### Visitor
@@ -73,15 +73,12 @@ O Principio Inversão de Dependência é tambem chamado de Prefira Interfaces a 
 
 `public abstract class PessoaTemplate {
     private String nome;
-
     public PessoaTemplate(String nome) {
         this.nome = nome;
     }
-
     public String getNome() {
         return nome;
     }
-
     public void setNome(String nome) {
         this.nome = nome;
     }
