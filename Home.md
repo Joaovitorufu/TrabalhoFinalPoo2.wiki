@@ -10,7 +10,7 @@ Para os carros que iram passar um periodo indeterminado no estacionamento, o pag
 ## Padrões de Projeto
 ### Singleton
 ### Visitor
-### Adapter
+### Observer
 ### Strategy
 ### Template
 ## Princípios de Projeto
