@@ -10,9 +10,9 @@ Para os carros que iram passar um período indeterminado no estacionamento, o pa
 
 Optamos por realizar este sistema para nós aprofundarmos no funcionamento de um estacionamento e nós desafiarmos a pôr em pratica algumas das funcionalidades básicas do estacionamento.
 
+
 ## Padrões de Projeto
 Ao executar o trabalho resolvemos implementar os padrões Criacionais e Comportamentais, que estão listados a seguir.
-
 
 ### Singleton
 Ao utilizar o Singleton fazemos com que a classe estacionamento possua no máximo uma instância, com isso solucionamos o problema foco do Singleton que no caso é utilizar a mesma instância para que estacionamento seja registrado no mesmo arquivo.
@@ -26,14 +26,12 @@ Ao utilizar o Singleton fazemos com que a classe estacionamento possua no máxim
             return estacionamento;
     }`
 
-
 ### Strategy
 Seguindo o padrão Strategy ao parametrizar os algoritmos usados pela classe Pagamentos, tornamos uma classe "aberta" a novos algoritmos, logo tornamos o algoritmo fácil para quando houver a necessidade de alterar a forma de pagamento e possibilitando que todas as formas de pagamento estejam disponível para ele.
 
 `public interface PagamentoStrategy {
     public void pagar(double total);
 }`
-
 
 ### Observer
 O padrão Observer defende que o estado de um sujeito pode mudar, logo seus observadores têm que ser notificados. Ele é implementado com a interface Observer atravez do método update, na aplicação as classes EmpresaCaminhao e Gerente são observadores.
@@ -49,13 +47,11 @@ A classe Estacionamento implementa a interface Sujeito, que contém os respectiv
         }
     }`
 
-   
 ### Template
 O padrão de projeto Template visa criar uma estrutura básica de um algoritmo de forma que suas subclasses possas implementar novas funcionalidades customizadas com suas necessidades. 
 No nosso projeto, criamos a classe PessoaTemplate que possui as subclasses PessoaFisica e PessoaJuridica que utilizam a estrutura básica comum, mas implementam novas funcionalidades.
 
 `` 
-
 
 ### Visitor
 Pelo padrão Visitor vimos que realizar operações com uma classe é possível através da seguinte forma, mantemos a sua classe Veículo e suas subclasses fechados para alterações, entretanto aberto para extensões que serão as operações que queremos realizar com veículos como o print que reproduzimos.
@@ -72,12 +68,12 @@ Pelo padrão Visitor vimos que realizar operações com uma classe é possível 
 São as propriedades de "bons projetos" de software.
 Resolvemos destacar aqui 3 deles, o da Responsabilidade Única, Inversão de Dependências e Aberto/Fechado.
 
-
-
 ### Responsabilidade Única
 O princípio da Responsabilidade Única
 
+``
 
+Observação: Ele segue a propriedade de Coesão.
 
 ### Inversão de Dependências
 O Princípio Inversão de Dependência é também chamado de Prefira Interfaces a Classes, defende a criação de dependências à uma abstração e não a classes concretas. No nosso sistema, a classe abstrata PessoaTemplate é uma abstração geral das classes PessoaFisica e PessoaJuridica, que são classes concretas
@@ -96,8 +92,6 @@ O Princípio Inversão de Dependência é também chamado de Prefira Interfaces 
 }`
 
 Observação: Ele segue a propriedade de Acoplamento.
-
-
 
 ### Aberto/Fechado
 O Princípio Aberto/Fechado defende que uma classe deve estar fechada para modificações, mas aberta para extensões. Ao pegarmos o exemplo do Padrão de projeto Visitor já notamos que o princípio se destaca com uma extensão que é a classe Print.
@@ -125,6 +119,9 @@ Observação: Ele segue a propriedade de Extensibilidade.
 
 
 ## Conclusão
+Concluimos que
+
+
 ## Autores
 1. Matheus de Camargo Martins - 11911BSI233
 2. João Pedro Silva Mendes - 11911BSI230
