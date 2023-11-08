@@ -9,7 +9,10 @@ Para os carros que iram passar um periodo indeterminado no estacionamento, o pag
 * Carros que estão estacionados alem de 1h (uma hora), pagara um adicional para cada hora a mais que ficar estacionado.
 ## Padrões de Projeto
 ### Singleton
-
+### Visitor
+### Adapter
+### Strategy
+### Template
 ## Princípios de Projeto
 ## Framework
 ## Conclusão
