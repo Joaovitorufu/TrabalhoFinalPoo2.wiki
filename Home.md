@@ -4,11 +4,11 @@ Nosso sistema é baseado na simulação de um estacionamento e mostra as vagas o
 
 Ao adentrar no estacionamento será gerado para o cliente um cupom onde consta os dados do veículo e data e hora que ele entrou no local.
 
-Para os carros que iram passar um periodo indeterminado no estacionamento, o pagamento será no seguinte formato:
-* Carro que esta estacionado com menos de 1h (uma hora) ou até 1h (uma hora) pagarão uma taxa fixa estabelecida pelo estacionamento;
-* Carros que estão estacionados alem de 1h (uma hora), pagara um adicional para cada hora a mais que ficar estacionado.
+Para os carros que iram passar um período indeterminado no estacionamento, o pagamento será no seguinte formato:
+* Carro que está estacionado com menos de 1h (uma hora) ou até 1h (uma hora) pagarão uma taxa fixa estabelecida pelo estacionamento;
+* Carros que estão estacionados além de 1h (uma hora), pagará um adicional para cada hora a mais que ficar estacionado.
 
-Optamos por realizar este sistema para nós aprofundarmos no funcionamento de um estacionamento e nós desafiarmos a por em pratica algumas das funcionalidades basicas do estacionamento.
+Optamos por realizar este sistema para nós aprofundarmos no funcionamento de um estacionamento e nós desafiarmos a pôr em pratica algumas das funcionalidades básicas do estacionamento.
 
 ## Padrões de Projeto
 Ao executar o trabalho resolvemos implementar os padrões Criacionais e Comportamentais, que estão listados a seguir.
@@ -28,7 +28,7 @@ Ao utilizar o Singleton fazemos com que a classe estacionamento possua no máxim
 
 
 ### Strategy
-Seguindo o padrão Strategy ao parametrizar os algoritmos usados pela classe Pagamentos, tornamos uma classe "aberta" a novos algoritmos, logo tornamos o algoritmo facil para quando houver a necessidade de alterar a forma de pagamento e também possibilitanndo que todas as formas de pagamento estejam disponivel para ele.
+Seguindo o padrão Strategy ao parametrizar os algoritmos usados pela classe Pagamentos, tornamos uma classe "aberta" a novos algoritmos, logo tornamos o algoritmo fácil para quando houver a necessidade de alterar a forma de pagamento e possibilitando que todas as formas de pagamento estejam disponível para ele.
 
 `public interface PagamentoStrategy {
     public void pagar(double total);
@@ -36,29 +36,29 @@ Seguindo o padrão Strategy ao parametrizar os algoritmos usados pela classe Pag
 
 
 ### Observer
-O padrão Observer defende que o estado de um sujeito pode mudar, logo seus observadores tem que ser notificados. Ele é implementado com a interface Observer atravez do método update, na aplicação as classes EmpresaCaminhao e Gerente são observadores.
+O padrão Observer defende que o estado de um sujeito pode mudar, logo seus observadores têm que ser notificados. Ele é implementado com a interface Observer atravez do método update, na aplicação as classes EmpresaCaminhao e Gerente são observadores.
 
-Ao estacionar um veículo no estacionamento, o método update é chamado fazendo validações para notificá-los. A empresaCaminhão é notificada se ainda há vagas para veículos de grande porte ou se não há mais nenhuma vaga disponível. O Gerente é notificado quando não há mais nenhuma vaga disponível no estacionamento, independente de seu Id. 
+Ao estacionar um veículo no estacionamento, o método update é chamado fazendo validações para notificá-los. A empresaCaminhão é notificada se ainda há vagas para veículos de grande porte ou se não há mais nenhuma vaga disponível. O Gerente é notificado quando não há mais nenhuma vaga disponível no estacionamento, independentemente de seu Id. 
 
-A classe Estacionamento implementa a interface Sujeito, que contém os respectivos métodos para notificar os observadores: addObserver, removeObserver, notifyObserver.
+A classe Estacionamento implementa a interface Sujeito, que contém os respectivos métodos para notificar os observadores: addObserver, removeObserver, notifyObserver.
 
 `@Override
     public void notifyObserver() {
         for(Observer o : observers){
             o.update(vagasDisponiveis);
-        }
-    }`
+        }
+    }`
 
    
 ### Template
-O padrão de projeto Template visa criar uma estrutura básica de um algoritmo de forma que suas subclasses possas implementar novas funcionalidades customizadas com suas necessidades . 
-No nosso projeto, criamos a classe PessoaTemplate que possui as subclasses PessoaFisica e PessoaJuridica que utilizam a estrutura básica comum mas implementam novas funcionalidades.
+O padrão de projeto Template visa criar uma estrutura básica de um algoritmo de forma que suas subclasses possas implementar novas funcionalidades customizadas com suas necessidades. 
+No nosso projeto, criamos a classe PessoaTemplate que possui as subclasses PessoaFisica e PessoaJuridica que utilizam a estrutura básica comum, mas implementam novas funcionalidades.
 
 `` 
 
 
 ### Visitor
-Pelo padrão Visitor vimos que realizar operações com uma classe é possivel atraves da seguinte forma, mantemos a sua classe Veiculo e suas subclasses fechados para alterações, entretanto aberto para extensões que serão as operações que queremos realizar com veículos como o print que reproduzimos.
+Pelo padrão Visitor vimos que realizar operações com uma classe é possível através da seguinte forma, mantemos a sua classe Veículo e suas subclasses fechados para alterações, entretanto aberto para extensões que serão as operações que queremos realizar com veículos como o print que reproduzimos.
 
 `public interface Visitor {
     void visit (Carro c);
@@ -75,12 +75,12 @@ Resolvemos destacar aqui 3 deles, o da Responsabilidade Única, Inversão de Dep
 
 
 ### Responsabilidade Única
-O principio da Responsabilidade Única
+O princípio da Responsabilidade Única
 
 
 
 ### Inversão de Dependências
-O Principio Inversão de Dependência é tambem chamado de Prefira Interfaces a Classes, defende a criação de dependências à uma abstração e não a classes concretas. No nosso sistema, a classe abstrata PessoaTemplate é uma abstração geral das classes PessoaFisica e PessoaJuridica, que são classes concretas
+O Princípio Inversão de Dependência é também chamado de Prefira Interfaces a Classes, defende a criação de dependências à uma abstração e não a classes concretas. No nosso sistema, a classe abstrata PessoaTemplate é uma abstração geral das classes PessoaFisica e PessoaJuridica, que são classes concretas
 
 `public abstract class PessoaTemplate {
     private String nome;
@@ -100,7 +100,7 @@ Observação: Ele segue a propriedade de Acoplamento.
 
 
 ### Aberto/Fechado
-O Principio Aberto/Fechado defende que uma classe deve estar fechadas para modificações, mas aberta para extensões. Ao pegarmos o exemplo do Padrão de projeto Visitor já notamos que o principio se destaca com uma extensão que é a classe Print.
+O Princípio Aberto/Fechado defende que uma classe deve estar fechada para modificações, mas aberta para extensões. Ao pegarmos o exemplo do Padrão de projeto Visitor já notamos que o princípio se destaca com uma extensão que é a classe Print.
 
 `public class PrintVIsitor implements Visitor{
     @Override
