@@ -36,11 +36,13 @@ Seguindo o padrão Strategy ao parametrizar os algoritmos usados pela classe Pag
 
 
 ### Observer
--Tornar a classe de dados(modelo) independente de classes de visão (ou de interface com usuario)
--tornar flexivel a adição de um novo tipo de "termometro no sistema
--implementa uma relação do tipo um-para- muitos entre o sujeito e os observadores
-- quando o estado de um sujeito muda, seus observadores são notificados
-- mas o sujeito não conhece o tipo concfreto de seus observadores
+O padrão Observer defende que o estado de um sujeito pode mudar, logo seus observadores tem que ser notificados. Ele é implementado com a interface Observer atravez do método update, na aplicação as classes EmpresaCaminhao e Gerente são observadores.
+
+Ao estacionar um veículo no estacionamento, o método update é chamado fazendo validações para notificá-los. A empresaCaminhão é notificada se ainda há vagas para veículos de grande porte ou se não há mais nenhuma vaga disponível. O Gerente é notificado quando não há mais nenhuma vaga disponível no estacionamento, independente de seu Id. 
+
+A classe Estacionamento implementa a interface Sujeito, que contém os respectivos métodos para notificar os observadores: addObserver, removeObserver, notifyObserver.
+
+``
 
    
 ### Template
@@ -61,8 +63,35 @@ Pelo padrão Visitor vimos que realizar operações com uma classe é possivel a
 
 
 ## Princípios de Projeto
+São as propriedades de "bons projetos" de software.
+
+
+
+### Inversão de Dependências
+O Principio Inversão de Dependência é tambem chamado de Prefira Interfaces a Classes, defende a criação de dependências à uma abstração e não a classes concretas. No nosso sistema, a classe abstrata PessoaTemplate é uma abstração geral das classes PessoaFisica e PessoaJuridica, que são classes concretas
+
+`public abstract class PessoaTemplate {
+    private String nome;
+
+    public PessoaTemplate(String nome) {
+        this.nome = nome;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+}`
+
+Observação: Ele segue a propriedade de Acoplamento.
+
+
+
 ### Aberto/Fechado
-O Principio Aberto/Fechado defende que uma classe deve estar fechadas para modificações, mas aberta para extensões. Ao pergarmos o exemplo do Padrão de projeto Visitor já notamos que o principio se destaca com uma extensão que é a classe Print.
+O Principio Aberto/Fechado defende que uma classe deve estar fechadas para modificações, mas aberta para extensões. Ao pegarmos o exemplo do Padrão de projeto Visitor já notamos que o principio se destaca com uma extensão que é a classe Print.
 
 `public class PrintVIsitor implements Visitor{
     @Override
@@ -82,6 +111,8 @@ O Principio Aberto/Fechado defende que uma classe deve estar fechadas para modif
         //coloca aqui os dados que quer printar
     }
 }`
+
+Observação: Ele segue a propriedade de Extensibilidade.
 
 
 ## Conclusão
