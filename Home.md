@@ -14,7 +14,6 @@ Para os carros que iram passar um periodo indeterminado no estacionamento, o pag
 ### Strategy
 ### Template
 ## Princípios de Projeto
-## Framework
 ## Conclusão
 ## Autores
 1. Matheus de Camargo Martins - 11911BSI233
