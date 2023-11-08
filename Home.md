@@ -69,9 +69,13 @@ São as propriedades de "bons projetos" de software.
 Resolvemos destacar aqui 3 deles, o da Responsabilidade Única, Inversão de Dependências e Aberto/Fechado.
 
 ### Responsabilidade Única
-O princípio da Responsabilidade Única
+O princípio da Responsabilidade Única defende que que uma classe deve possuir uma, e apenas uma, responsabilidade. No sistema temos os metodos de Estacionamento.
 
-``
+`public void estacionarVeiculo(Veiculo v){
+        veiculosEstacionados.add(v);
+        vagasDisponiveis.remove(v.getIdVaga());
+        //NotifyObserver;
+    }`
 
 Observação: Ele segue a propriedade de Coesão.
 
