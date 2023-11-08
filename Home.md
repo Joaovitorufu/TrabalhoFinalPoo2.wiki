@@ -42,7 +42,12 @@ Ao estacionar um veículo no estacionamento, o método update é chamado fazendo
 
 A classe Estacionamento implementa a interface Sujeito, que contém os respectivos métodos para notificar os observadores: addObserver, removeObserver, notifyObserver.
 
-``
+`@Override
+    public void notifyObserver() {
+        for(Observer o : observers){
+            o.update(vagasDisponiveis);
+        }
+    }`
 
    
 ### Template
@@ -65,6 +70,12 @@ Pelo padrão Visitor vimos que realizar operações com uma classe é possivel a
 ## Princípios de Projeto
 
 São as propriedades de "bons projetos" de software.
+Resolvemos destacar aqui 3 deles, o da Responsabilidade Única, Inversão de Dependências e Aberto/Fechado.
+
+
+
+### Responsabilidade Única
+O principio da Responsabilidade Única
 
 
 
