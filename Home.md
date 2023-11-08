@@ -63,6 +63,7 @@ Pelo padrão Visitor vimos que realizar operações com uma classe é possivel a
 
 
 ## Princípios de Projeto
+
 São as propriedades de "bons projetos" de software.
 
 
