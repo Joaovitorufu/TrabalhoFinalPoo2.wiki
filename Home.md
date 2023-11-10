@@ -17,14 +17,15 @@ Ao executar o trabalho resolvemos implementar os padrões Criacionais e Comporta
 ### Singleton
 Ao utilizar o Singleton fazemos com que a classe estacionamento possua no máximo uma instância, com isso solucionamos o problema foco do Singleton que no caso é utilizar a mesma instância para que estacionamento seja registrado no mesmo arquivo.
 
-`public class EstacionamentoSingleton {
-    private static Estacionamento estacionamento;
-    public static Estacionamento getInstance(){
-            if(estacionamento == null){
-                estacionamento = new Estacionamento();
-            }
-            return estacionamento;
-    }`
+`public class MenuSingleton {
+    private static Menu menu;
+    public static Menu getInstance(Estacionamento estacionamento){
+        if(menu == null){
+            menu = new Menu(estacionamento);
+        }
+        return menu;
+    }
+}`
 
 ### Strategy
 Seguindo o padrão Strategy ao parametrizar os algoritmos usados pela classe Pagamentos, tornamos uma classe "aberta" a novos algoritmos, logo tornamos o algoritmo fácil para quando houver a necessidade de alterar a forma de pagamento e possibilitando que todas as formas de pagamento estejam disponível para ele.
