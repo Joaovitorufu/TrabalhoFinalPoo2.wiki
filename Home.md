@@ -71,11 +71,12 @@ Resolvemos destacar aqui 3 deles, o da Responsabilidade Única, Inversão de Dep
 ### Responsabilidade Única
 O princípio da Responsabilidade Única defende que que uma classe deve possuir uma, e apenas uma, responsabilidade. No sistema temos os metodos de Estacionamento.
 
-`public void estacionarVeiculo(Veiculo v){
-        veiculosEstacionados.add(v);
-        vagasDisponiveis.remove(v.getIdVaga());
-        //NotifyObserver;
-    }`
+`public class PagamentoDinheiro implements PagamentoStrategy{
+    @Override
+    public void pagar(double total) {
+        System.out.println("Lógica para pagar com dinheiro");
+    }
+}`
 
 Observação: Ele segue a propriedade de Coesão.
 
