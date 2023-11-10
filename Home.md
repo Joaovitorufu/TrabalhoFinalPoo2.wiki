@@ -55,7 +55,6 @@ No nosso projeto, criamos a classe PessoaTemplate que possui as subclasses Pesso
     private String dataNasc;
     private String sexo;
     private String cpf;
-
     public PessoaFisica(String nome, String dataNasc, String sexo, String cpf) {
         super(nome);
         this.dataNasc = dataNasc;
