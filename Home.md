@@ -59,8 +59,7 @@ No nosso projeto, criamos a classe PessoaTemplate que possui as subclasses Pesso
         super(nome);
         this.dataNasc = dataNasc;
         this.sexo = sexo;
-        this.cpf = cpf;
-    }
+        this.cpf = cpf;}
 }` 
 
 ### Visitor
