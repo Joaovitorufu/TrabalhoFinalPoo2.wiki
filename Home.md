@@ -51,7 +51,18 @@ A classe Estacionamento implementa a interface Sujeito, que contém os respectiv
 O padrão de projeto Template visa criar uma estrutura básica de um algoritmo de forma que suas subclasses possas implementar novas funcionalidades customizadas com suas necessidades. 
 No nosso projeto, criamos a classe PessoaTemplate que possui as subclasses PessoaFisica e PessoaJuridica que utilizam a estrutura básica comum, mas implementam novas funcionalidades.
 
-`` 
+`public class PessoaFisica extends PessoaTemplate{
+    private String dataNasc;
+    private String sexo;
+    private String cpf;
+
+    public PessoaFisica(String nome, String dataNasc, String sexo, String cpf) {
+        super(nome);
+        this.dataNasc = dataNasc;
+        this.sexo = sexo;
+        this.cpf = cpf;
+    }
+}` 
 
 ### Visitor
 Pelo padrão Visitor vimos que realizar operações com uma classe é possível através da seguinte forma, mantemos a sua classe Veículo e suas subclasses fechados para alterações, entretanto aberto para extensões que serão as operações que queremos realizar com veículos como o print que reproduzimos.
